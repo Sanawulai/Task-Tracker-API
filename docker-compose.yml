@@ -1,3 +1,17 @@
 services:
+  # our PostgreSQL database
+  db:
+    # the docker image of PostgreSQL
+    image: postgres:latest
 
-  #
+    # the port we want to expose to the container
+    # 5432 is the default PostgreSQL port
+    ports:
+      - "5432:5432"
+
+    # restart policy (helpful if the container stops unexpectedly)
+    restart: always
+
+    # environment variables for PostgreSQL
+    environment:
+      POSTGRES_PASSWORD: test
